@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2" fill="currentColor"/>
+            <circle cx="17" cy="9" r="2.4" fill="currentColor" opacity=".7"/>
+            <path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z" fill="currentColor"/>
+            <path d="M15.5 14.2c3.2-.4 5.5 1.5 5.5 4.8h-4.4c0-1.8-.4-3.4-1.1-4.8z" fill="currentColor" opacity=".7"/>
+          </svg>
+          <span>Team Availability</span>
+        </div>
+        <button id="theme-toggle" type="button" class="ghost-btn" aria-label="Switch colour theme">Dark mode</button>
+      </div>
+      <h1 id="headline" class="headline" aria-live="polite">Loading your team...</h1>
+      <p class="sub">Flip a switch to update who is free right now. Changes are saved for everyone.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats" aria-label="Summary">
+      <div class="stat">
+        <span class="stat-label">Available</span>
+        <span id="stat-available" class="stat-value ok-text">-</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Unavailable</span>
+        <span id="stat-unavailable" class="stat-value">-</span>
+      </div>
+      <div class="stat stat-wide">
+        <span class="stat-label">Team availability <strong id="stat-percent">-</strong></span>
+        <div class="bar" role="presentation"><div id="bar-fill" class="bar-fill"></div></div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter">
+      <input id="search" class="search" type="search" placeholder="Search name or role..."
+             autocomplete="off" aria-label="Search team members" />
+      <div id="filters" class="pills" role="group" aria-label="Filter by availability">
+        <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">
+          All <span id="count-all" class="pill-count">0</span>
+        </button>
+        <button type="button" class="pill" data-filter="available" aria-pressed="false">
+          Available <span id="count-available" class="pill-count">0</span>
+        </button>
+        <button type="button" class="pill" data-filter="unavailable" aria-pressed="false">
+          Unavailable <span id="count-unavailable" class="pill-count">0</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="grid" class="grid" aria-label="Team members">
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+    </section>
+    <p id="empty" class="empty hidden">No team members match your search.</p>
+    <noscript><p class="empty">This page needs JavaScript to show the team.</p></noscript>
+  </main>
+
+  <div id="toasts" class="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
