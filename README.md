@@ -56,7 +56,10 @@ python -m unittest discover tests
 ![Desktop](DESKTOP_SCREENSHOT.jpg)
 
 ### Phone
-![Phone](PHONE_SCREENSHOT.jpg)
+![Phone](Screenshot_20261213_102331.jpg)
+
+### A failed request (server stopped): the toggle switches back and an error is shown
+![Failed request](Screenshot_20261213_102505.jpg)
 
 ## Project structure
 ```
