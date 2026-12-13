@@ -53,7 +53,7 @@ python -m unittest discover tests
 
 ## Screenshots
 ### Desktop
-![Desktop](DESKTOP_SCREENSHOT.jpg)
+![Desktop](IMG_20261213_114835.jpg)
 
 ### Phone
 ![Phone](Screenshot_20261213_102331.jpg)
